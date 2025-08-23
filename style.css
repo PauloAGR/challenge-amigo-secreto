@@ -88,8 +88,13 @@ body {
 }
 
 .button-container {
-    width: 300px;
-    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5%;
+    justify-content: space-evenly;
 }
 
 /* Estilos de entrada de texto */
@@ -145,18 +150,72 @@ ul {
 /* Botón de sortear título */
 .button-draw {
     display: flex;
+    justify-content: center;
     align-items: center;
-    width: 100%;
-    padding: 10px 40px;
+    width: 50%;
+    /*padding: 10px 40px;*/
     color: var(--color-white);
     background-color: var(--color-button);
     font-size: 16px;
 }
 
-.button-draw img {
-    margin-right: 40px;
-}
-
 .button-draw:hover {
     background-color: var(--color-button-hover);
+}
+
+.button-draw:disabled  {
+    background-color: var(--color-tertiary);
+    color: var(--color-text);
+    cursor: not-allowed;
+}
+.iconos{
+    margin-right: 5%;
+    width: 10%;
+    height: 10%;
+}
+
+.sorteo{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: top;
+    gap: 20px;
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    border: 2px solid #000;
+    border-radius: 25px;
+    background-color: var(--color-secondary);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    flex-wrap: wrap;
+    overflow: hidden;
+    position: relative;
+}
+
+#listaAmigos, #listaAmigosSorteados {
+    flex: 1;
+    max-width: 300px;
+}
+
+.section-amigos {
+    text-align: center;
+    width: 100%;
+    margin: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding: 10px 0px 10px 0px;    
+}
+
+.subtitle {
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    text-decoration: underline;
 }
