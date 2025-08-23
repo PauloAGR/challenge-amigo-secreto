@@ -11,55 +11,61 @@ Visualizar la lista: Los nombres ingresados aparecerán en una lista debajo del 
 
 Sorteo aleatorio: Al hacer clic en el botón "Sortear Amigo", se seleccionará aleatoriamente un nombre de la lista y se mostrará en la página.
 */
+
 let listadoAmigos = [];
 let listadoAmigosSorteados = [];
 
-function obtenerElemento(identificador) {
-    return document.getElementById(identificador);
-}
+
+const obtenerElemento = id => document.getElementById(id);
+
 
 function limpiarCampo() {
     obtenerElemento('amigo').value = '';
-    obtenerElemento('resultado').textContent = '';
 }
 
-function listarAmigos(listaAModificar, listado) {
-    let lista = obtenerElemento(listaAModificar);
-    lista.innerHTML = '';
-    listado.forEach(amigo => {
-        let li = document.createElement('li');
-        li.textContent = amigo;
-        lista.appendChild(li);
-    });
+
+function listarAmigos(idLista, listado) {
+    const lista = obtenerElemento(idLista);
+    lista.innerHTML = listado.map(amigo => `<li>${amigo}</li>`).join('');
 }
+
 
 function agregarAmigo() {
-    let amigo = obtenerElemento('amigo').value;
-    console.log(amigo);
-    if (amigo === '') {
+    const amigo = obtenerElemento('amigo').value.trim();
+    if (!amigo) {
         alert('Ingrese el nombre de la persona a añadir');
-    } else if (listadoAmigos.map(a => a.toLowerCase()).includes(amigo.toLowerCase()) || listadoAmigosSorteados.map(a => a.toLowerCase()).includes(amigo.toLowerCase())) {
+        limpiarCampo();
+        return;
+    }
+    const nombreNormalizado = amigo.toLowerCase();
+    const existe = [...listadoAmigos, ...listadoAmigosSorteados].some(a => a.toLowerCase() === nombreNormalizado);
+    if (existe) {
         alert('El nombre ya se encuentra en el listado');
     } else {
         listadoAmigos.push(amigo);
         listarAmigos('listaAmigos', listadoAmigos);
         obtenerElemento('btnReiniciar').removeAttribute('disabled');
+        obtenerElemento('btnSortear').removeAttribute('disabled');
     }
     limpiarCampo();
 }
 
+
 function sortearAmigo() {
-    if (listadoAmigos.length === 0) {
+    if (!listadoAmigos.length) {
         alert('Agregue al menos un amigo para sortear');
         return;
     }
-    let indice = Math.floor(Math.random() * listadoAmigos.length);
-    let resultado = obtenerElemento('resultado');
-    listadoAmigosSorteados.push(listadoAmigos[indice]);
+    const indice = Math.floor(Math.random() * listadoAmigos.length);
+    const nombreSorteado = listadoAmigos[indice];
+    listadoAmigosSorteados.push(nombreSorteado);
     listarAmigos('listaAmigosSorteados', listadoAmigosSorteados);
-    resultado.textContent = `El amigo secreto es: ${listadoAmigos[indice]}`;
-    listadoAmigos.splice(indice, 1); // Eliminar el amigo sorteado de la lista original
+    obtenerElemento('resultado').textContent = `El amigo secreto es: ${nombreSorteado}`;
+    listadoAmigos.splice(indice, 1);
     listarAmigos('listaAmigos', listadoAmigos);
+    if (!listadoAmigos.length) {
+        obtenerElemento('btnSortear').setAttribute('disabled', 'true');
+    }
 }
 
 function reiniciarListas() {
@@ -68,17 +74,17 @@ function reiniciarListas() {
     obtenerElemento('resultado').textContent = '';
     listarAmigos('listaAmigos', listadoAmigos);
     listarAmigos('listaAmigosSorteados', listadoAmigosSorteados);
-    obtenerElemento('btnReiniciar').setAttribute('disabled','true');
+    obtenerElemento('btnReiniciar').setAttribute('disabled', 'true');
+    obtenerElemento('btnSortear').setAttribute('disabled', 'true');
     limpiarCampo();
 }
 
-document.addEventListener("DOMContentLoaded", function () {
+
+document.addEventListener('DOMContentLoaded', () => {
     const entrada = obtenerElemento('amigo');
-    if (entrada !== null) {
-        entrada.addEventListener("keyup", function (event) {
-            if (event.key === 'Enter') {
-                agregarAmigo();
-            }
+    if (entrada) {
+        entrada.addEventListener('keyup', e => {
+            if (e.key === 'Enter') agregarAmigo();
         });
     }
 });
