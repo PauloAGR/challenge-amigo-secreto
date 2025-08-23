@@ -1,3 +1,6 @@
+
+![Amigo Secreto Banner](https://i.imgur.com/aqb8A22.png)
+
 # Challenge Amigo Secreto
 
 Esta aplicación permite organizar un sorteo de "amigo secreto" de manera sencilla y visual.
