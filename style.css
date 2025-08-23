@@ -1,3 +1,4 @@
+/* Variables de color */
 :root {
     --color-primary: #4B69FD;
     --color-secondary: #FFF9EB;
@@ -16,7 +17,7 @@
 }
 
 body {
-    height: 100vh;
+    height: 90vh;
     background-color: var(--color-primary);
     display: flex;
     justify-content: center;
@@ -127,7 +128,8 @@ button {
 }
 
 .button-add:hover {
-    background-color: #a1a1a1;
+    background-color: var(--color-button);
+    color: var(--color-white);
 }
 
 /* Listas */
@@ -218,4 +220,54 @@ ul {
     color: var(--color-primary);
     margin-bottom: 10px;
     text-decoration: underline;
+}
+
+.informacion {
+    text-align: center;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    color: var(--color-secondary);
+    margin-top: 10px;
+}
+
+/* Footer fijo inferior */
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    background: var(--color-primary);
+    padding: 0.5rem 2rem;
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    color: var(--color-primary);
+    z-index: 100;
+}
+footer a {
+    color: var(--color-button);
+    text-decoration: none;
+    font-weight: bold;
+}
+@media (max-width: 600px) {
+    footer {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+    }
+}
+
+.informacion_contenido {
+    color: var(--color-secondary);
+    font-weight: bold;
+}
+
+.github{
+    color: var(--color-white);
+}
+
+.github:hover {
+    color: var(--color-button);
 }

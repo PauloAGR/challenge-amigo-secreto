@@ -12,24 +12,26 @@ Visualizar la lista: Los nombres ingresados aparecerán en una lista debajo del 
 Sorteo aleatorio: Al hacer clic en el botón "Sortear Amigo", se seleccionará aleatoriamente un nombre de la lista y se mostrará en la página.
 */
 
+// Lista de amigos disponibles para el sorteo
 let listadoAmigos = [];
+// Lista de amigos que ya han sido sorteados
 let listadoAmigosSorteados = [];
 
-
+// Función auxiliar para obtener elementos del DOM por id
 const obtenerElemento = id => document.getElementById(id);
 
-
+// Limpia el campo de entrada de nombre
 function limpiarCampo() {
     obtenerElemento('amigo').value = '';
 }
 
-
+// Muestra la lista de amigos en el elemento correspondiente
 function listarAmigos(idLista, listado) {
     const lista = obtenerElemento(idLista);
     lista.innerHTML = listado.map(amigo => `<li>${amigo}</li>`).join('');
 }
 
-
+// Agrega un nuevo amigo a la lista si el nombre es válido y no está repetido
 function agregarAmigo() {
     const amigo = obtenerElemento('amigo').value.trim();
     if (!amigo) {
@@ -37,6 +39,7 @@ function agregarAmigo() {
         limpiarCampo();
         return;
     }
+    // Normaliza el nombre para evitar duplicados por mayúsculas/minúsculas
     const nombreNormalizado = amigo.toLowerCase();
     const existe = [...listadoAmigos, ...listadoAmigosSorteados].some(a => a.toLowerCase() === nombreNormalizado);
     if (existe) {
@@ -50,24 +53,28 @@ function agregarAmigo() {
     limpiarCampo();
 }
 
-
+// Realiza el sorteo de un amigo aleatorio y actualiza las listas
 function sortearAmigo() {
     if (!listadoAmigos.length) {
         alert('Agregue al menos un amigo para sortear');
         return;
     }
+    // Selecciona un índice aleatorio
     const indice = Math.floor(Math.random() * listadoAmigos.length);
     const nombreSorteado = listadoAmigos[indice];
+    // Mueve el nombre sorteado a la lista de sorteados
     listadoAmigosSorteados.push(nombreSorteado);
     listarAmigos('listaAmigosSorteados', listadoAmigosSorteados);
     obtenerElemento('resultado').textContent = `El amigo secreto es: ${nombreSorteado}`;
     listadoAmigos.splice(indice, 1);
     listarAmigos('listaAmigos', listadoAmigos);
+    // Deshabilita el botón si ya no quedan amigos
     if (!listadoAmigos.length) {
         obtenerElemento('btnSortear').setAttribute('disabled', 'true');
     }
 }
 
+// Reinicia todas las listas y limpia la interfaz
 function reiniciarListas() {
     listadoAmigos = [];
     listadoAmigosSorteados = [];
@@ -79,7 +86,7 @@ function reiniciarListas() {
     limpiarCampo();
 }
 
-
+// Permite agregar amigos presionando Enter en el campo de texto
 document.addEventListener('DOMContentLoaded', () => {
     const entrada = obtenerElemento('amigo');
     if (entrada) {
