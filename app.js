@@ -25,10 +25,32 @@ function limpiarCampo() {
     obtenerElemento('amigo').value = '';
 }
 
-// Muestra la lista de amigos en el elemento correspondiente
+// Muestra la lista de amigos con botón para eliminar cada uno
 function listarAmigos(idLista, listado) {
     const lista = obtenerElemento(idLista);
-    lista.innerHTML = listado.map(amigo => `<li>${amigo}</li>`).join('');
+    lista.innerHTML = listado.map((amigo, idx) => `
+        <li style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span>${amigo}</span>
+            <button onclick="eliminarIntegrante('${idLista}', ${idx})" style="background:#fe652b;color:#fff;border:none;border-radius:8px;padding:2px 8px;cursor:pointer;">Eliminar</button>
+        </li>`).join('');
+}
+// Elimina un integrante de la lista correspondiente
+function eliminarIntegrante(idLista, idx) {
+    if (idLista === 'listaAmigos') {
+        listadoAmigos.splice(idx, 1);
+        listarAmigos('listaAmigos', listadoAmigos);
+        // Deshabilita botones si la lista queda vacía
+        if (!listadoAmigos.length) {
+            obtenerElemento('btnSortear').setAttribute('disabled', 'true');
+        }
+    } else if (idLista === 'listaAmigosSorteados') {
+        listadoAmigosSorteados.splice(idx, 1);
+        listarAmigos('listaAmigosSorteados', listadoAmigosSorteados);
+    }
+    // Si ambas listas están vacías, deshabilita reiniciar
+    if (!listadoAmigos.length && !listadoAmigosSorteados.length) {
+        obtenerElemento('btnReiniciar').setAttribute('disabled', 'true');
+    }
 }
 
 // Agrega un nuevo amigo a la lista si el nombre es válido y no está repetido
